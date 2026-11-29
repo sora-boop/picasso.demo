@@ -3,112 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Салон «Светлана», Рудный</title>
-<meta name="description" content="Салон красоты «Светлана» в Рудном: стрижки, окрашивание, маникюр, брови и макияж. Онлайн-запись в WhatsApp.">
+<title>СВЕТЛАНА — салон красоты, Рудный</title>
+<meta name="description" content="Салон красоты «Светлана» в Рудном: стрижки, окрашивание, ногти, брови и макияж. Запись онлайн.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f4ede6">
-<meta property="og:title" content="Салон «Светлана», Рудный">
-<meta property="og:description" content="Стрижки, окрашивание, маникюр. Запись онлайн за минуту.">
+<meta name="theme-color" content="#f2eee7">
+<meta property="og:title" content="СВЕТЛАНА — салон красоты, Рудный">
+<meta property="og:description" content="Выпуск №12: стрижки, окрашивание, ногти. Запись онлайн.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;500&family=Golos+Text:wght@400;600&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<header class="nav">
-  <a class="nav__logo" href="#top">Светлана</a>
-  <nav class="nav__links" aria-label="Разделы">
-    <a href="#services">Услуги</a>
-    <a href="#works">Работы</a>
-    <a href="#masters">Мастера</a>
-    <a href="#contacts">Контакты</a>
-  </nav>
-  <a class="btn btn--line btn--sm" href="#book"><span class="btn__fill"></span><span class="btn__label">Записаться</span></a>
+<!-- ОБЛОЖКА -->
+<header class="cover" id="top">
+  <div class="cover__bar rise d1">
+    <span>Выпуск №12</span><span>Рудный / декабрь</span><a href="#coupon" class="link">Записаться</a>
+  </div>
+  <h1 class="mast rise d2" aria-label="Светлана">СВЕТЛАНА</h1>
+  <div class="cover__body">
+    <figure class="cover__photo rise d3"><img src="img/hero.jpg" alt="Девушка с длинными волнистыми волосами после окрашивания"><p class="cover__price">Цена выпуска<br><b>0 ₸</b></p></figure>
+    <ul class="lines rise d4">
+      <li><b>01</b> Окрашивание без жёлтого: как держится тон</li>
+      <li><b>02</b> Маникюр, который живёт три недели</li>
+      <li><b>03</b> Образ на той за&nbsp;90&nbsp;минут</li>
+    </ul>
+    <div class="cover__cta rise d5">
+      <a class="btn" href="#coupon"><span class="btn__fill"></span><span class="btn__label">Оторвать купон на&nbsp;запись</span></a>
+      <span class="hint">Подтвердим в&nbsp;WhatsApp за&nbsp;15&nbsp;минут</span>
+    </div>
+  </div>
 </header>
 
-<main>
-  <section class="hero" id="top">
-    <img class="hero__img" src="img/hero.jpg" alt="Девушка с длинными волнистыми волосами после окрашивания">
-    <div class="hero__text">
-      <p class="hero__place rise d1">Рудный, 1-й микрорайон</p>
-      <h1 class="rise d2">Салон<br><em>«Светлана»</em></h1>
-      <p class="hero__lead rise d3">Стрижки, окрашивание, маникюр и брови. Выберите услугу и время, и&nbsp;мы подтвердим запись в&nbsp;WhatsApp.</p>
-      <div class="cta rise d4">
-        <a class="btn btn--solid" href="#book"><span class="btn__fill"></span><span class="btn__label">Записаться онлайн</span></a>
-        <span class="hint">Ответим за&nbsp;15&nbsp;минут</span>
+<!-- ОГЛАВЛЕНИЕ = ПРАЙС -->
+<section class="toc" id="toc">
+  <div class="toc__head">
+    <h2>Содержание</h2>
+    <p>Вместо страниц цены. Отметьте, что хотите, и&nbsp;это попадёт в&nbsp;купон.</p>
+  </div>
+  <div class="toc__cols" data-toc></div>
+</section>
+
+<!-- ДО / ПОСЛЕ -->
+<section class="ba">
+  <div class="ba__text">
+    <span class="kicker">Разворот</span>
+    <h2>До<br>и&nbsp;после</h2>
+    <p>Потяните ползунок. Мелирование и&nbsp;тонирование, 3&nbsp;часа в&nbsp;кресле.</p>
+  </div>
+  <div class="ba__frame" data-ba>
+    <img class="ba__after" src="img/hero.jpg" alt="После окрашивания: тёплый каштан с мелированием">
+    <div class="ba__before"><img src="img/hero.jpg" alt="До окрашивания"></div>
+    <div class="ba__handle" aria-hidden="true"><span></span></div>
+    <span class="ba__tag ba__tag--l">до</span><span class="ba__tag ba__tag--r">после</span>
+    <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Сравнить до и после">
+  </div>
+</section>
+
+<!-- ГАЛЕРЕЯ-РАЗВОРОТ -->
+<section class="spread">
+  <figure class="sp sp--1"><img src="img/nails.jpg" alt="Маникюр с дизайном" loading="lazy"><figcaption>с.&nbsp;14 / Ногти</figcaption></figure>
+  <figure class="sp sp--2"><img src="img/makeup.jpg" alt="Вечерний макияж" loading="lazy"><figcaption>с.&nbsp;22 / Макияж</figcaption></figure>
+  <blockquote class="quote">«Пришла за&nbsp;стрижкой, ушла с&nbsp;новым цветом и&nbsp;записью на&nbsp;маникюр»<cite>Айгерим, постоянная клиентка</cite></blockquote>
+  <figure class="sp sp--3"><img src="img/color.jpg" alt="Уход за волосами" loading="lazy"><figcaption>с.&nbsp;31 / Уход</figcaption></figure>
+</section>
+
+<!-- КУПОН -->
+<section class="coupon-wrap" id="coupon">
+  <form class="coupon" novalidate>
+    <div class="coupon__stub">
+      <span class="kicker">Купон</span>
+      <p class="coupon__big">Запись</p>
+      <p class="coupon__no">№ <span data-no></span></p>
+    </div>
+    <div class="coupon__main">
+      <div class="cf"><span class="kicker">Вы выбрали</span><ul class="picked" data-picked></ul><a class="empty link" href="#toc" data-empty>Отметьте услугу в&nbsp;содержании</a></div>
+      <div class="cf"><span class="kicker">День</span><div class="chips" data-days></div></div>
+      <div class="cf"><span class="kicker">Время</span><div class="chips" data-times></div></div>
+      <div class="cf cf--two">
+        <label><span class="kicker">Имя</span><input name="name" autocomplete="given-name"></label>
+        <label><span class="kicker">Телефон</span><input name="phone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__"></label>
       </div>
-    </div>
-  </section>
-
-  <section class="services" id="services">
-    <div class="head">
-      <h2>Услуги<br>и&nbsp;цены</h2>
-      <p>Нажмите на&nbsp;услугу, и&nbsp;она добавится в&nbsp;запись. Точную цену мастер скажет после консультации, она зависит от&nbsp;длины и&nbsp;густоты волос.</p>
-    </div>
-    <div class="tabs" role="tablist" data-tabs></div>
-    <div class="list" data-list></div>
-  </section>
-
-  <section class="works" id="works">
-    <h2>Наши<br>работы</h2>
-    <div class="gallery">
-      <figure class="g g--a"><img src="img/color.jpg" alt="Мастер моет голову клиентке" loading="lazy"><figcaption>Уход и окрашивание</figcaption></figure>
-      <figure class="g g--b"><img src="img/nails.jpg" alt="Маникюр с дизайном" loading="lazy"><figcaption>Маникюр с дизайном</figcaption></figure>
-      <figure class="g g--c"><img src="img/makeup.jpg" alt="Вечерний макияж" loading="lazy"><figcaption>Вечерний макияж</figcaption></figure>
-      <figure class="g g--d"><img src="img/manicure.jpg" alt="Мастер делает маникюр" loading="lazy"><figcaption>Покрытие гель-лаком</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="masters" id="masters">
-    <div class="m__photo"><img src="img/salon.jpg" alt="Зал салона с креслами и зеркалами" loading="lazy"></div>
-    <div class="m__text">
-      <h2>Наши<br>мастера</h2>
-      <ul class="team">
-        <li><b>Светлана</b><span>парикмахер-стилист, окрашивание</span></li>
-        <li><b>Мастер маникюра</b><span>маникюр, педикюр, наращивание</span></li>
-        <li><b>Бровист</b><span>брови, ресницы, макияж</span></li>
-      </ul>
-      <p class="muted">Имена и фото мастеров заменим на ваши.</p>
-    </div>
-  </section>
-
-  <section class="book" id="book">
-    <div class="head">
-      <h2>Запись</h2>
-      <p>Выберите услугу, день и время. Заявка уйдёт администратору в&nbsp;WhatsApp, и&nbsp;мы подтвердим запись.</p>
-    </div>
-    <form class="form" novalidate>
-      <div class="step"><span class="label">01 / Услуги</span><ul class="picked" data-picked></ul><a class="empty" href="#services" data-empty>Пока не выбрано. Выберите услугу в&nbsp;прайсе</a></div>
-      <div class="step"><span class="label">02 / День</span><div class="chips" data-days></div></div>
-      <div class="step"><span class="label">03 / Время</span><div class="chips" data-times></div></div>
-      <div class="step step--two">
-        <label class="field"><span>Имя</span><input name="name" autocomplete="given-name"></label>
-        <label class="field"><span>Телефон</span><input name="phone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__"></label>
-      </div>
-      <div class="total"><span data-sum-text>Добавьте услугу</span><b data-sum></b></div>
-      <div class="cta">
-        <button class="btn btn--solid" type="submit"><span class="btn__fill"></span><span class="btn__label">Записаться через WhatsApp</span></button>
-        <span class="hint">Без предоплаты</span>
+      <div class="coupon__foot">
+        <p class="sum"><span data-sum-text>Итого</span> <b data-sum>0 ₸</b></p>
+        <button class="btn" type="submit"><span class="btn__fill"></span><span class="btn__label">Отправить купон в&nbsp;WhatsApp</span></button>
       </div>
       <p class="err" role="alert" hidden></p>
       <p class="demo" hidden></p>
-    </form>
-  </section>
-</main>
+    </div>
+  </form>
+</section>
 
-<footer class="foot" id="contacts">
-  <div class="foot__grid">
-    <div><span class="label">Адрес</span><p>Рудный, 1-й микрорайон</p></div>
-    <div><span class="label">Часы</span><p>Ежедневно 9:00–19:00</p></div>
-    <div><span class="label">Связь</span><p>WhatsApp и&nbsp;Instagram</p></div>
+<footer class="foot">
+  <div class="foot__cols">
+    <p><span class="kicker">Редакция</span>Рудный, 1-й микрорайон</p>
+    <p><span class="kicker">Часы</span>Ежедневно 9:00–19:00</p>
+    <p><span class="kicker">Связь</span>WhatsApp / Instagram</p>
   </div>
-  <p class="foot__word">Светлана</p>
-  <p class="foot__note">Пример сайта для салона. Фото и цены временные, заменим на ваши.</p>
+  <p class="foot__mast">СВЕТЛАНА</p>
+  <p class="foot__note">Пример сайта. Фото и цены временные, заменим на ваши.</p>
 </footer>
 
-<a class="bar" href="#book" hidden><span data-bar></span><b>Записаться</b></a>
-
+<a class="bar" href="#coupon" hidden><span data-bar></span><b>К купону</b></a>
 <script src="script.js"></script>
 </body>
 </html>

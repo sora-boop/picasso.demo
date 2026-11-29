@@ -1,32 +1,27 @@
-/* Салон «Светлана»: прайс, выбор услуг, запись в WhatsApp. */
+/* СВЕТЛАНА: оглавление-прайс, до/после, купон в WhatsApp. */
 const SITE = { name: 'Светлана', whatsapp: '' }; // пусто — демо-режим
 
 const MENU = [
   { cat: 'Волосы', items: [
-    ['Женская стрижка', 'от 3 000 ₸', 3000, 'с мытьём и укладкой'],
-    ['Мужская стрижка', '2 000 ₸', 2000],
-    ['Детская стрижка', '1 500 ₸', 1500, 'до 12 лет'],
-    ['Укладка', 'от 3 000 ₸', 3000],
-    ['Окрашивание в один тон', 'от 8 000 ₸', 8000, 'зависит от длины'],
-    ['Мелирование, AirTouch', 'от 15 000 ₸', 15000],
-    ['Кератин, ботокс для волос', 'от 12 000 ₸', 12000],
+    ['Женская стрижка', 'от 3 000', 3000, 'мытьё и укладка включены'],
+    ['Мужская стрижка', '2 000', 2000],
+    ['Окрашивание в один тон', 'от 8 000', 8000],
+    ['Мелирование, AirTouch', 'от 15 000', 15000],
+    ['Кератин, ботокс', 'от 12 000', 12000],
   ]},
   { cat: 'Ногти', items: [
-    ['Маникюр без покрытия', '2 500 ₸', 2500],
-    ['Маникюр с гель-лаком', '5 000 ₸', 5000, 'дизайн +500 ₸ за ноготь'],
-    ['Наращивание ногтей', 'от 8 000 ₸', 8000],
-    ['Педикюр с покрытием', '7 000 ₸', 7000],
+    ['Маникюр с гель-лаком', '5 000', 5000, 'дизайн +500 за ноготь'],
+    ['Наращивание', 'от 8 000', 8000],
+    ['Педикюр с покрытием', '7 000', 7000],
   ]},
   { cat: 'Брови и ресницы', items: [
-    ['Коррекция и окрашивание бровей', '3 000 ₸', 3000],
-    ['Ламинирование бровей', '5 000 ₸', 5000],
-    ['Ламинирование ресниц', '6 000 ₸', 6000],
-    ['Наращивание ресниц', 'от 7 000 ₸', 7000],
+    ['Коррекция и окрашивание', '3 000', 3000],
+    ['Ламинирование бровей', '5 000', 5000],
+    ['Наращивание ресниц', 'от 7 000', 7000],
   ]},
-  { cat: 'Макияж', items: [
-    ['Дневной макияж', '5 000 ₸', 5000],
-    ['Вечерний макияж', '8 000 ₸', 8000],
-    ['Образ на той, свадьбу', 'от 12 000 ₸', 12000, 'причёска и макияж'],
+  { cat: 'Образ', items: [
+    ['Вечерний макияж', '8 000', 8000],
+    ['Причёска и макияж на той', 'от 12 000', 12000],
   ]},
 ];
 const TIMES = ['10:00', '11:30', '13:00', '14:30', '16:00', '17:30'];
@@ -41,31 +36,30 @@ MENU.forEach((g) => g.items.forEach(([n, p, v, note]) => flat.push({ n, p, v, no
 const picked = new Set();
 const order = { day: '', time: '' };
 
-/* прайс */
-let idx = 0;
-$('[data-tabs]').innerHTML = MENU.map((g, i) => `<button class="tab" type="button" role="tab" aria-selected="${i === 0}" data-i="${i}">${esc(g.cat)}</button>`).join('');
-$('[data-list]').innerHTML = MENU.map((g, i) => `<div data-panel="${i}"${i ? ' hidden' : ''}>${g.items.map(() => {
-  const it = flat[idx], id = idx++;
-  return `<button class="row" type="button" data-id="${id}"><span class="row__name">${esc(it.n)}${it.note ? `<span class="row__note">${esc(it.note)}</span>` : ''}</span><span class="row__price">${esc(it.p)}</span><span class="row__add" aria-hidden="true">+</span></button>`;
+/* оглавление */
+let i = 0;
+$('[data-toc]').innerHTML = MENU.map((g) => `<div class="cat"><h3>${esc(g.cat)}</h3>${g.items.map(() => {
+  const it = flat[i], id = i++;
+  return `<button class="it" type="button" data-id="${id}" aria-pressed="false"><span class="it__box"></span><span class="it__name">${esc(it.n)}${it.note ? `<span class="it__note">${esc(it.note)}</span>` : ''}</span><span class="it__dots"></span><span class="it__price">${esc(it.p)}</span></button>`;
 }).join('')}</div>`).join('');
-$('[data-tabs]').addEventListener('click', (e) => {
-  const t = e.target.closest('.tab'); if (!t) return;
-  $$('.tab').forEach((x) => x.setAttribute('aria-selected', String(x === t)));
-  $$('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== t.dataset.i; });
-});
-$('[data-list]').addEventListener('click', (e) => {
-  const r = e.target.closest('.row'); if (!r) return;
-  const id = +r.dataset.id;
+$('[data-toc]').addEventListener('click', (e) => {
+  const b = e.target.closest('.it'); if (!b) return;
+  const id = +b.dataset.id;
   picked.has(id) ? picked.delete(id) : picked.add(id);
   paint();
 });
 
-/* дни и время */
-const days = [];
+/* до / после */
+const ba = $('[data-ba]'), range = $('.ba__range', ba);
+range.addEventListener('input', () => ba.style.setProperty('--x', range.value + '%'));
+
+/* купон */
+$('[data-no]').textContent = String(Math.floor(1000 + Math.random() * 9000));
 const DN = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
-for (let i = 0; i < 6; i++) {
-  const d = new Date(); d.setDate(d.getDate() + i);
-  days.push(i === 0 ? 'Сегодня' : i === 1 ? 'Завтра' : `${DN[d.getDay()]}, ${d.getDate()}.${String(d.getMonth() + 1).padStart(2, '0')}`);
+const days = [];
+for (let k = 0; k < 6; k++) {
+  const d = new Date(); d.setDate(d.getDate() + k);
+  days.push(k === 0 ? 'Сегодня' : k === 1 ? 'Завтра' : `${DN[d.getDay()]}, ${d.getDate()}.${String(d.getMonth() + 1).padStart(2, '0')}`);
 }
 const chips = (host, list, key) => {
   host.innerHTML = list.map((v) => `<button class="chip" type="button" aria-pressed="false">${esc(v)}</button>`).join('');
@@ -78,21 +72,17 @@ const chips = (host, list, key) => {
 chips($('[data-days]'), days, 'day');
 chips($('[data-times]'), TIMES, 'time');
 
-/* корзина */
 function paint() {
-  $$('.row').forEach((r) => { const on = picked.has(+r.dataset.id); r.classList.toggle('is-in', on); $('.row__add', r).textContent = on ? '−' : '+'; });
+  $$('.it').forEach((b) => { const on = picked.has(+b.dataset.id); b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', String(on)); });
   const list = [...picked].map((id) => flat[id]);
-  $('[data-picked]').innerHTML = list.map((it) => `<li><span>${esc(it.n)} / ${esc(it.p)}</span><button type="button" data-rm="${flat.indexOf(it)}" aria-label="Убрать">×</button></li>`).join('');
+  $('[data-picked]').innerHTML = list.map((it) => `<li><span>${esc(it.n)}</span><span>${esc(it.p)}&nbsp;₸</span></li>`).join('');
   $('[data-empty]').hidden = list.length > 0;
   const sum = list.reduce((s, it) => s + it.v, 0);
-  $('[data-sum]').textContent = list.length ? 'от ' + money(sum) : '';
-  $('[data-sum-text]').textContent = list.length ? `Выбрано услуг: ${list.length}` : 'Добавьте услугу';
+  $('[data-sum]').textContent = (list.some((it) => it.p.startsWith('от')) ? 'от ' : '') + money(sum);
   $('.demo').hidden = true;
   barUpd();
 }
-$('[data-picked]').addEventListener('click', (e) => { const b = e.target.closest('[data-rm]'); if (b) { picked.delete(+b.dataset.rm); paint(); } });
 
-/* телефон */
 const phone = $('input[name=phone]');
 phone.addEventListener('focus', () => { if (!phone.value) phone.value = '+7 '; });
 phone.addEventListener('input', () => {
@@ -104,30 +94,27 @@ phone.addEventListener('input', () => {
   phone.value = '+7' + (p[0] ? ` (${p[0]}` : '') + (p[0].length === 3 ? ')' : '') + (p[1] ? ` ${p[1]}` : '') + (p[2] ? `-${p[2]}` : '') + (p[3] ? `-${p[3]}` : '');
 });
 
-/* отправка */
-$('.form').addEventListener('submit', (e) => {
+$('.coupon').addEventListener('submit', (e) => {
   e.preventDefault();
   const name = $('input[name=name]').value.trim();
   const ok = phone.value.replace(/\D/g, '').length === 11;
   const miss = [!picked.size && 'услугу', !order.day && 'день', !order.time && 'время', !name && 'имя', !ok && 'телефон'].filter(Boolean);
   const err = $('.err');
-  if (miss.length) { err.hidden = false; err.textContent = 'Осталось выбрать: ' + miss.join(', '); return; }
+  if (miss.length) { err.hidden = false; err.textContent = 'Осталось заполнить: ' + miss.join(', '); return; }
   err.hidden = true;
-  const text = [`Здравствуйте! Хочу записаться в салон «${SITE.name}»:`, ...[...picked].map((id) => `— ${flat[id].n} (${flat[id].p})`),
-    `Когда: ${order.day}, ${order.time}`, `Имя: ${name}`, `Телефон: ${phone.value}`].join('\n');
-  if (!SITE.whatsapp) { const d = $('.demo'); d.hidden = false; d.textContent = 'Демо: в рабочей версии это сообщение уйдёт администратору в WhatsApp.\n\n' + text; return; }
+  const text = [`Здравствуйте! Купон №${$('[data-no]').textContent}, запись в салон «${SITE.name}»:`,
+    ...[...picked].map((id) => `— ${flat[id].n} (${flat[id].p} ₸)`), `Когда: ${order.day}, ${order.time}`, `Имя: ${name}`, `Телефон: ${phone.value}`].join('\n');
+  if (!SITE.whatsapp) { const d = $('.demo'); d.hidden = false; d.textContent = 'Демо: в рабочей версии купон уйдёт администратору в WhatsApp.\n\n' + text; return; }
   window.open(`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
 });
 
-/* шапка и нижняя кнопка */
-const nav = $('.nav'), bar = $('.bar'), book = $('#book');
+const bar = $('.bar'), coupon = $('#coupon');
 function barUpd() {
-  const r = book.getBoundingClientRect();
-  const inBook = r.top < innerHeight && r.bottom > 0;
-  bar.hidden = !picked.size || inBook;
-  $('[data-bar]').textContent = picked.size ? `Услуг: ${picked.size}` : '';
+  const r = coupon.getBoundingClientRect();
+  bar.hidden = !picked.size || (r.top < innerHeight && r.bottom > 0);
+  $('[data-bar]').textContent = picked.size ? `Отмечено: ${picked.size}` : '';
 }
-addEventListener('scroll', () => { nav.classList.toggle('is-solid', scrollY > innerHeight * 0.7); barUpd(); }, { passive: true });
+addEventListener('scroll', barUpd, { passive: true });
 
 paint();
 document.fonts.ready.then(() => requestAnimationFrame(() => document.body.classList.add('is-in')));
